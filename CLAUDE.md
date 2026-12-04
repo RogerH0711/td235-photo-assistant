@@ -104,7 +104,7 @@ td235-photo-assistant/
 
 目的：在寫完整程式之前，確認每一段都走得通。結果寫進 `docs/feasibility.md`，每一步都記錄「做了什麼、結果、結論」。
 
-**步驟 0：確認可用的 vision model**（✅ 2026-12-04 查完，結果見 `docs/feasibility.md`：Groq `qwen/qwen3.8-27b`，aisuite 0.2.0 可直接傳圖片；待 Roger 確認）
+**步驟 0：確認可用的 vision model**（✅ 2026-12-04 查完，結果見 `docs/feasibility.md`：Roger 選定 Groq `qwen/qwen3.8-27b`，aisuite 0.2.0 可直接傳圖片；步驟 2 加本機 Ollama `qwen3-vl:4b-instruct` 當對照組）
 - 條件：能從 **Colab** 透過 API 呼叫（助教要能跑），最好能用 AIsuite，最好有免費額度
 - **以官方文件的實際內容為準，不要憑記憶假設**哪個供應商有哪個模型。先查 Groq 目前有沒有支援圖片輸入的模型、AIsuite 0.2.0 怎麼傳圖片
 - 列 2–3 個候選給 Roger 選，寫清楚每個的呼叫方式、限制、費用
