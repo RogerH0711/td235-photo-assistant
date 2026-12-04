@@ -71,5 +71,8 @@ response = client.chat.completions.create(
 
 ### 待 Roger 決定
 
-- [ ] 採用 A 當主力？
-- [ ] 步驟 2 要不要加 C 當對照組（同一組照片比較雲端 27B 和本機 4B）？
+### Roger 的決定（2026-12-04）
+
+- ✅ 採用 A（Groq `qwen/qwen3.8-27b`）當主力
+- ✅ 步驟 2 加入 C（本機 Ollama `qwen3-vl:4b-instruct`）當對照組，只用在比較，不放進繳交的 notebook
+- 期末專案截止日與繳交規格：老師還沒公布
