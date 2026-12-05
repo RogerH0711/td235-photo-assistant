@@ -120,13 +120,14 @@ def main():
     ap.add_argument("--prompt", choices=list(PROMPTS), default="v1")
     ap.add_argument("--csv", default="testset/photos.csv", help="開發組 testset/photos.csv；驗證組 testset/photos_val.csv")
     ap.add_argument("--limit", type=int)
+    ap.add_argument("--skip", type=int, default=0, help="跳過前 N 張（中斷後接著跑，結果會附加到同一個檔案）")
     ap.add_argument("--sleep", type=float, default=None, help="每次呼叫間隔秒數（Groq 免費方案預設 20）")
     a = ap.parse_args()
     model = a.model or ("qwen/qwen3.8-27b" if a.backend == "groq" else "qwen3-vl:4b-instruct")
     sleep = a.sleep if a.sleep is not None else (20 if a.backend == "groq" else 0)
 
     prompt = PROMPTS[a.prompt]
-    rows = list(csv.DictReader(open(ROOT / a.csv, encoding="utf-8")))[: a.limit]
+    rows = list(csv.DictReader(open(ROOT / a.csv, encoding="utf-8")))[a.skip:][: a.limit]
     photo_dir = ROOT / ("photos_val" if "val" in Path(a.csv).stem else "photos")
     out_dir = ROOT / "results"; out_dir.mkdir(exist_ok=True)
     set_name = "val" if "val" in Path(a.csv).stem else "dev"
@@ -134,16 +135,30 @@ def main():
     suffix = "" if (a.prompt == "v1" and set_name == "dev") else f"_{a.prompt}_{set_name}"
     out_path = out_dir / f"step2_{a.backend}{suffix}.jsonl"
     results = []
-    with open(out_path, "w", encoding="utf-8") as out:
+    with open(out_path, "a" if a.skip else "w", encoding="utf-8") as out:
         for i, row in enumerate(rows):
             if i and sleep:
                 time.sleep(sleep)  # 每張圖約 2K tokens，Groq 免費方案每分鐘 8K tokens
             b64 = image_b64(photo_dir / row["filename"])
             t0 = time.time(); raw = None; err = None
-            try:
-                raw = call_groq(b64, model, prompt) if a.backend == "groq" else call_ollama(b64, model, a.ollama_host, prompt)
-            except Exception as e:
-                err = str(e)[:300]
+            for attempt in range(3):
+                try:
+                    raw = call_groq(b64, model, prompt) if a.backend == "groq" else call_ollama(b64, model, a.ollama_host, prompt)
+                    err = None
+                    break
+                except Exception as e:
+                    err = str(e)[:500]
+                    if "per day" in err or "TPD" in err or "RPD" in err:
+                        break  # 今天的額度用完，重試沒有用
+                    if "429" in err or "rate" in err.lower():
+                        print(f"   限流，等 60 秒後重試（{attempt + 1}/3）")
+                        time.sleep(60)
+                        continue
+                    break
+            if err and not raw:
+                print(f"\n⛔ {row['filename']} 呼叫失敗，停止執行：\n{err}")
+                print("已完成的結果有存下來；額度恢復後用 --skip 接著跑剩下的照片。")
+                break
             secs = round(time.time() - t0, 1)
             parsed, valid = None, False
             if raw:
@@ -165,6 +180,8 @@ def main():
             mark = "✅" if rec["strict"] else ("🟡" if rec["lenient"] else "❌")
             print(f"{mark} {row['filename']:<36} 預期 {row['part_id']:<16} 得到 {got}  ({secs}s)")
 
+    if a.skip:  # 接著跑時，總計要算整個檔案
+        results = [json.loads(l) for l in open(out_path, encoding="utf-8")]
     n = len(results)
     s = sum(r["strict"] for r in results); l = sum(r["lenient"] for r in results); v = sum(r["json_valid"] for r in results)
     print(f"\n{model}（prompt {a.prompt}、{set_name}）：嚴格 {s}/{n}、寬鬆（含可接受的替代答案）{l}/{n}、JSON 合格 {v}/{n}")
