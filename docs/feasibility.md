@@ -117,3 +117,36 @@ response = client.chat.completions.create(
   - 存檔時不帶 EXIF（沒有 GPS、拍攝資訊）
   - 1612 的機身序號已高斯模糊
   - Roger 要求：11 張照片背景的個人雜物（杯子、衣物、零食包裝、手指、腳趾、桌面物品）已模糊，只保留唱盤本體（`/home/claude/scripts/blur_background.py`）
+- 2026-12-05 Roger 確認 `testset/photos.csv` 的零件與 doc_id 標註無誤（症狀欄還沒填，步驟 3 才需要）
+
+---
+
+## 步驟 2：看圖測試
+
+### 做法
+
+- 腳本：`tools/vision_test.py`。同一組 24 張照片、同一段 prompt，分別送給 Groq `qwen/qwen3.8-27b` 和本機 Ollama `qwen3-vl:4b-instruct`
+- 為了自動計分，模型只能從 16 個零件代號（`PARTS`）裡選一個，輸出 JSON `{part_id, part_name, observation, confidence}`；標註表新增 `part_id`、`part_id_alt` 兩欄
+  - **嚴格**：`part_id` 完全對；**寬鬆**：對到 `part_id_alt` 也算（例如 1592 同時拍到唱臂和升降桿）
+- 兩個模型都把照片縮到長邊 1280 px，比較才公平
+- Groq 每次呼叫間隔 20 秒（免費方案每分鐘 8K tokens、每張圖約 2K tokens），24 張約 8 分鐘
+- 腳本已用假伺服器驗證過兩條路徑（圖片尺寸、方向、JSON 解析、非 JSON 回應的處理），**還沒有真的呼叫模型**
+
+### 執行（Roger 做）
+
+```bash
+# Mac 或 ROG 都可以；金鑰只放環境變數
+pip install pillow "aisuite[groq]==0.2.0" "groq==0.37.1"
+export GROQ_API_KEY=...
+python tools/vision_test.py --backend groq --limit 3   # 先試 3 張
+python tools/vision_test.py --backend groq             # 全部
+
+# ROG（Ollama 要先開著）
+python tools/vision_test.py --backend ollama
+```
+
+結果存在 `results/step2_groq.jsonl`、`results/step2_ollama.jsonl`，跑完 commit 進 repo。
+
+### 結果
+
+（待 Roger 執行後填）
