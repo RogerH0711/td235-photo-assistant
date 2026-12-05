@@ -106,3 +106,14 @@ response = client.chat.completions.create(
 - **推上 GitHub 前先移除照片的定位資訊**（iPhone 照片的 EXIF 會帶 GPS），也確認畫面裡沒有住址、證件等個人資訊
 - 檔名照 `01_platter.jpg` 這種格式；超過 2 MB 的先縮小（base64 上傳時比較不會被拒）
 - `testset/photos.csv` 欄位：`filename,part,doc_id,symptom,note`
+
+### 步驟 1 結果（2026-12-05）
+
+- Roger 拍了 24 張，存在 `photos/`，標註在 `testset/photos.csv`（零件與 doc_id 由 Claude 看圖初標，**待 Roger 確認**；症狀欄由 Roger 填）
+- 各章節題數：doc_003 ×2、doc_004 ×2、doc_005 ×2、doc_006 ×7、doc_007 ×5、doc_008 ×1、doc_009 ×2、none ×4（doc_001／002／010／011 是純文字或功能說明，不拍）
+- 唱臂（doc_006）占 7 張，算命中率時權重偏高，報告要註明
+- 處理方式（`/home/claude/scripts/prepare_photos.py` 的做法）：
+  - **依 EXIF Orientation 轉正後再存檔**：24 張裡有 9 張的方向是靠 EXIF 標記，不是像素本身。base64 送給 API 時模型可能不看 EXIF，會看到橫的或倒的照片，所以先轉正
+  - 存檔時不帶 EXIF（沒有 GPS、拍攝資訊）
+  - 1612 的機身序號已高斯模糊
+  - Roger 要求：11 張照片背景的個人雜物（杯子、衣物、零食包裝、手指、腳趾、桌面物品）已模糊，只保留唱盤本體（`/home/claude/scripts/blur_background.py`）
