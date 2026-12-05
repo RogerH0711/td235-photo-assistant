@@ -147,6 +147,34 @@ python tools/vision_test.py --backend ollama
 
 結果存在 `results/step2_groq.jsonl`、`results/step2_ollama.jsonl`，跑完 commit 進 repo。
 
-### 結果
+### 結果（2026-12-05，Roger 在 ROG 上執行）
 
-（待 Roger 執行後填）
+| | Groq `qwen3.8-27b` | Ollama `qwen3-vl:4b-instruct` |
+|---|---|---|
+| 零件嚴格命中 | **16/24** | 9/24 |
+| 零件寬鬆命中（含替代答案） | **17/24** | 12/24 |
+| **章節命中**（零件換算成 doc_id，檢索真正需要的） | **19/24** | 14/24 |
+| JSON 合格 | 24/24 | 24/24 |
+| 每張秒數 | 約 1–2 秒 | 約 4–6 秒 |
+
+章節命中的換算：tonearm／tonearm_pivot／counterweight → doc_006；headshell／cartridge_wiring → doc_007；stylus → doc_008；lift_lever／speed_knob → doc_009；rca_cable／dc_jack → doc_004；dustcover_hinge → doc_003；packaging → doc_005；belt_subplatter／motor_pulley／motor_pcb → none；`other` 一律算錯。
+
+Groq 答錯的 7 張：
+
+| 照片 | 預期 | 得到 | 章節對嗎 | 判讀 |
+|---|---|---|---|---|
+| 1592 唱臂與升降桿 | tonearm | tonearm_pivot | ✅ | 照片同時拍到支點，標註本身有模糊空間 |
+| 1598 唱針 | stylus | headshell | ❌ | 唱針很小，整個畫面都是唱頭殼 |
+| 1599 唱頭殼螺絲 | headshell | dustcover_hinge | ❌ | 真的認錯 |
+| 1608 pulley 側面 | motor_pulley | belt_subplatter | ✅ | 皮帶也在畫面裡 |
+| 1609 pulley 俯視 | motor_pulley | tonearm_pivot | ❌ | 真的認錯 |
+| 1614 防塵蓋鉸鏈 | dustcover_hinge | counterweight | ❌ | 兩個模型的鉸鏈都是 0/2 |
+| 1612 鉸鏈＋標籤 | dustcover_hinge | tonearm_pivot | ❌ | 同上 |
+
+### 結論
+
+- **Groq 明顯較好**（章節 19/24 對 14/24），速度也快約 3 倍，維持當主力；4B 的結果留作報告裡的大小模型比較
+- 錯誤集中在「零件很小」和「模型不知道長什麼樣子」（防塵蓋鉸鏈、馬達 pulley），JSON 格式完全穩定
+- 照片辨識不會 100%，所以系統流程裡的**手動備案（下拉選單選零件）是必要的**，症狀文字也要一起送進檢索，不能只靠照片
+- 注意：如果針對這 24 張改 prompt（例如加上「鉸鏈長什麼樣子」），再用同一組照片算分，分數會虛高。要改的話應該另外拍幾張沒看過的照片驗證
+
