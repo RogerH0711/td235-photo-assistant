@@ -113,7 +113,7 @@ td235-photo-assistant/
 - 自己的唱盤拍約 10 張：皮帶、馬達 pulley、唱臂、配重、升降桿、轉速旋鈕、RCA 端子、唱頭等
 - 每張記下「這是什麼零件」「對應說明書哪一章（doc_id）」，存成 `testset/photos.csv`
 
-**步驟 2：看圖測試**（腳本 `tools/vision_test.py` 已完成並用假伺服器驗證，等 Roger 用真的金鑰／Ollama 執行）
+**步驟 2：看圖測試**（✅ 2026-12-05 完成：Groq 章節命中 19/24、4B 14/24，JSON 皆 24/24；結果見 `docs/feasibility.md`）
 - 同一組照片丟給候選模型，記錄能否說出正確零件、JSON 格式是否穩定
 - 先用網頁或最少量的程式手動測，不急著寫完整 pipeline
 

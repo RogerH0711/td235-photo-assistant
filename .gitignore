@@ -17,3 +17,6 @@ rag-data/
 Thumbs.db
 __pycache__/
 .venv/
+
+# Windows 上的虛擬環境
+venv/
