@@ -1,1 +1,25 @@
 filename,part,doc_id,symptom,note
+1585_rca_cable.jpg,RCA 訊號線與地線 Y 型端子,doc_004,,
+1586_rear_dc_jack.jpg,機身背面出線口與 DC 電源插孔,doc_004,,
+1590_tonearm_top.jpg,唱臂整體（俯視）,doc_006,,
+1591_tonearm_side.jpg,唱臂整體（側面）,doc_006,,
+1592_tonearm_lift.jpg,唱臂與升降桿,doc_006,,也可對應 doc_009
+1593_pivot_rust.jpg,唱臂支點：針壓刻度與抗滑刻度盤,doc_006,,支點有生鏽；問生鏽怎麼處理時應答 none
+1594_counterweight_side.jpg,配重（側面）,doc_006,,背景有零食包裝
+1595_pivot_top_rust.jpg,唱臂支點與配重（俯視）,doc_006,,支點有生鏽
+1596_counterweight_rest.jpg,配重與唱臂座,doc_006,,
+1597_headshell_cartridge.jpg,唱頭殼與唱頭,doc_007,,
+1598_stylus_front.jpg,唱針（綠色 AT 唱針座）,doc_008,,
+1599_headshell_screws.jpg,唱頭殼固定螺絲,doc_007,,
+1600_cartridge_wiring.jpg,唱頭背面接線,doc_007,,只看得清楚白、藍兩色
+1601_headshell_wiring_blurry.jpg,唱頭殼接線（手持）,doc_007,,對焦偏軟，可測模型會不會要求重拍
+1602_speed_knob.jpg,33／45 轉速旋鈕,doc_009,,
+1603_lift_lever.jpg,升降桿,doc_009,,
+1605_subplatter_belt.jpg,拿掉唱盤後的內盤與皮帶,none,,說明書沒寫皮帶
+1607_motor_pcb.jpg,馬達控制板（302302）,none,,板上沒有可調電阻；可測轉速偏慢
+1609_motor_pulley_top.jpg,馬達 pulley 與皮帶（俯視）,none,,
+1608_motor_pulley_side.jpg,馬達 pulley 與皮帶（側面）,none,,
+1610_box_outside.jpg,THORENS 原廠紙箱外觀,doc_005,,上緣有腳趾入鏡
+1611_box_foam.jpg,紙箱內的保麗龍內襯,doc_005,,
+1614_dustcover_hinge.jpg,防塵蓋鉸鏈,doc_003,,
+1612_dustcover_hinge_label.jpg,防塵蓋鉸鏈與機身標籤（TD 235 / EV、12 V DC）,doc_003,,序號已模糊；可測 EV 版提醒
