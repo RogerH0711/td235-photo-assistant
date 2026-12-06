@@ -1,13 +1,13 @@
-filename,part,part_id,part_id_alt,doc_id,symptom,note
-1616_dustcover_hinge_front.jpg,防塵蓋鉸鏈（正面打光）,dustcover_hinge,,doc_003,,
-1617_dustcover_hinge_close.jpg,防塵蓋鉸鏈（近拍）,dustcover_hinge,,doc_003,,
-1618_dustcover_hinge_dusty.jpg,防塵蓋鉸鏈（有灰塵）,dustcover_hinge,,doc_003,,
-1619_motor_pulley_a.jpg,馬達 pulley 與皮帶,motor_pulley,belt_subplatter,none,,
-1620_motor_pulley_b.jpg,馬達 pulley 與皮帶（另一角度）,motor_pulley,belt_subplatter,none,,
-1621_stylus_underside.jpg,唱針（從下方看唱頭）,stylus,headshell,doc_008,,綠色唱針座在畫面中央
-1622_stylus_close.jpg,唱針（下方近拍）,stylus,headshell,doc_008,,
-1623_headshell_top_screws.jpg,唱頭殼與兩顆固定螺絲（俯視）,headshell,,doc_007,,
-1624_counterweight_hinge_bg.jpg,配重（背景有鉸鏈）,counterweight,dustcover_hinge,doc_006,,
-1625_counterweight_top.jpg,配重（俯視）,counterweight,tonearm_pivot,doc_006,,
-1626_lift_lever_side.jpg,升降桿（側面）,lift_lever,,doc_009,,對照組
-1627_lift_lever_top.jpg,升降桿（俯視）,lift_lever,tonearm,doc_009,,對照組
+filename,part,part_id,part_id_alt,doc_id,symptom,symptom_doc_id,note
+1616_dustcover_hinge_front.jpg,防塵蓋鉸鏈（正面打光）,dustcover_hinge,,doc_003,這個黑色的方塊是做什麼的？,doc_003,
+1617_dustcover_hinge_close.jpg,防塵蓋鉸鏈（近拍）,dustcover_hinge,,doc_003,防塵蓋要怎麼拆下來？,doc_003,
+1618_dustcover_hinge_dusty.jpg,防塵蓋鉸鏈（有灰塵）,dustcover_hinge,,doc_003,鉸鏈這邊要怎麼裝？,doc_003,
+1619_motor_pulley_a.jpg,馬達 pulley 與皮帶,motor_pulley,belt_subplatter,none,轉速變慢跟這個小輪子有關嗎？,none,
+1620_motor_pulley_b.jpg,馬達 pulley 與皮帶（另一角度）,motor_pulley,belt_subplatter,none,皮帶要怎麼套回這個輪子上？,none,
+1621_stylus_underside.jpg,唱針（從下方看唱頭）,stylus,headshell,doc_008,這個綠色的東西可以拔下來換嗎？,doc_008,綠色唱針座在畫面中央
+1622_stylus_close.jpg,唱針（下方近拍）,stylus,headshell,doc_008,唱針要怎麼換？,doc_008,
+1623_headshell_top_screws.jpg,唱頭殼與兩顆固定螺絲（俯視）,headshell,,doc_007,這兩顆螺絲是調什麼的？,doc_007,
+1624_counterweight_hinge_bg.jpg,配重（背景有鉸鏈）,counterweight,dustcover_hinge,doc_006,這個配重要怎麼調？,doc_006,
+1625_counterweight_top.jpg,配重（俯視）,counterweight,tonearm_pivot,doc_006,唱臂一直翹起來放不下去,doc_006,
+1626_lift_lever_side.jpg,升降桿（側面）,lift_lever,,doc_009,這根桿子往哪邊是把唱臂放下去？,doc_009,對照組
+1627_lift_lever_top.jpg,升降桿（俯視）,lift_lever,tonearm,doc_009,怎麼開始播放唱片？,doc_009,對照組

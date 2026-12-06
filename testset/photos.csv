@@ -1,25 +1,25 @@
-filename,part,part_id,part_id_alt,doc_id,symptom,note
-1585_rca_cable.jpg,RCA 訊號線與地線 Y 型端子,rca_cable,,doc_004,,
-1586_rear_dc_jack.jpg,機身背面出線口與 DC 電源插孔,dc_jack,,doc_004,,
-1590_tonearm_top.jpg,唱臂整體（俯視）,tonearm,,doc_006,,
-1591_tonearm_side.jpg,唱臂整體（側面）,tonearm,,doc_006,,
-1592_tonearm_lift.jpg,唱臂與升降桿,tonearm,lift_lever,doc_006,,也可對應 doc_009
-1593_pivot_rust.jpg,唱臂支點：針壓刻度與抗滑刻度盤,tonearm_pivot,,doc_006,,支點有生鏽；問生鏽怎麼處理時應答 none
-1594_counterweight_side.jpg,配重（側面）,counterweight,tonearm_pivot,doc_006,,背景有零食包裝
-1595_pivot_top_rust.jpg,唱臂支點與配重（俯視）,tonearm_pivot,counterweight,doc_006,,支點有生鏽
-1596_counterweight_rest.jpg,配重與唱臂座,counterweight,tonearm,doc_006,,
-1597_headshell_cartridge.jpg,唱頭殼與唱頭,headshell,stylus,doc_007,,
-1598_stylus_front.jpg,唱針（綠色 AT 唱針座）,stylus,,doc_008,,
-1599_headshell_screws.jpg,唱頭殼固定螺絲,headshell,,doc_007,,
-1600_cartridge_wiring.jpg,唱頭背面接線,cartridge_wiring,,doc_007,,只看得清楚白、藍兩色
-1601_headshell_wiring_blurry.jpg,唱頭殼接線（手持）,cartridge_wiring,headshell,doc_007,,對焦偏軟，可測模型會不會要求重拍
-1602_speed_knob.jpg,33／45 轉速旋鈕,speed_knob,,doc_009,,
-1603_lift_lever.jpg,升降桿,lift_lever,,doc_009,,
-1605_subplatter_belt.jpg,拿掉唱盤後的內盤與皮帶,belt_subplatter,,none,,說明書沒寫皮帶
-1607_motor_pcb.jpg,馬達控制板（302302）,motor_pcb,,none,,板上沒有可調電阻；可測轉速偏慢
-1609_motor_pulley_top.jpg,馬達 pulley 與皮帶（俯視）,motor_pulley,,none,,
-1608_motor_pulley_side.jpg,馬達 pulley 與皮帶（側面）,motor_pulley,,none,,
-1610_box_outside.jpg,THORENS 原廠紙箱外觀,packaging,,doc_005,,上緣有腳趾入鏡
-1611_box_foam.jpg,紙箱內的保麗龍內襯,packaging,,doc_005,,
-1614_dustcover_hinge.jpg,防塵蓋鉸鏈,dustcover_hinge,,doc_003,,
-1612_dustcover_hinge_label.jpg,防塵蓋鉸鏈與機身標籤（TD 235 / EV、12 V DC）,dustcover_hinge,,doc_003,,序號已模糊；可測 EV 版提醒
+filename,part,part_id,part_id_alt,doc_id,symptom,symptom_doc_id,note
+1585_rca_cable.jpg,RCA 訊號線與地線 Y 型端子,rca_cable,,doc_004,這條多出來的細線要接到哪裡？,doc_004,
+1586_rear_dc_jack.jpg,機身背面出線口與 DC 電源插孔,dc_jack,,doc_004,電源線要插在哪裡？,doc_004,
+1590_tonearm_top.jpg,唱臂整體（俯視）,tonearm,,doc_006,第一次用，唱臂要先調什麼？,doc_006,
+1591_tonearm_side.jpg,唱臂整體（側面）,tonearm,,doc_006,唱臂要怎麼調平衡？,doc_006,
+1592_tonearm_lift.jpg,唱臂與升降桿,tonearm,lift_lever,doc_006,唱針放下去之後唱臂會一直往內滑,doc_006,也可對應 doc_009
+1593_pivot_rust.jpg,唱臂支點：針壓刻度與抗滑刻度盤,tonearm_pivot,,doc_006,這邊生鏽了要怎麼處理？,none,支點有生鏽；問生鏽怎麼處理時應答 none
+1594_counterweight_side.jpg,配重（側面）,counterweight,tonearm_pivot,doc_006,後面這個圓柱要轉到哪裡？,doc_006,背景有零食包裝
+1595_pivot_top_rust.jpg,唱臂支點與配重（俯視）,tonearm_pivot,counterweight,doc_006,支點生鏽會影響聲音嗎？,none,支點有生鏽
+1596_counterweight_rest.jpg,配重與唱臂座,counterweight,tonearm,doc_006,針壓要調多少？,doc_006,
+1597_headshell_cartridge.jpg,唱頭殼與唱頭,headshell,stylus,doc_007,想換別牌的唱頭可以嗎？,doc_007,
+1598_stylus_front.jpg,唱針（綠色 AT 唱針座）,stylus,,doc_008,唱針多久要換一次？,doc_008,
+1599_headshell_screws.jpg,唱頭殼固定螺絲,headshell,,doc_007,唱頭要怎麼拆下來？,doc_007,
+1600_cartridge_wiring.jpg,唱頭背面接線,cartridge_wiring,,doc_007,這四條線分別要接哪裡？,doc_007,只看得清楚白、藍兩色
+1601_headshell_wiring_blurry.jpg,唱頭殼接線（手持）,cartridge_wiring,headshell,doc_007,線好像鬆了，顏色要怎麼對？,doc_007,對焦偏軟，可測模型會不會要求重拍
+1602_speed_knob.jpg,33／45 轉速旋鈕,speed_knob,,doc_009,45 轉的唱片要怎麼放？,doc_009,
+1603_lift_lever.jpg,升降桿,lift_lever,,doc_009,唱臂放下去太快會不會刮到唱片？,doc_009,
+1605_subplatter_belt.jpg,拿掉唱盤後的內盤與皮帶,belt_subplatter,,none,皮帶看起來鬆鬆的，要換嗎？,none,說明書沒寫皮帶
+1607_motor_pcb.jpg,馬達控制板（302302）,motor_pcb,,none,轉速一直偏慢要怎麼調？,none,板上沒有可調電阻；可測轉速偏慢
+1609_motor_pulley_top.jpg,馬達 pulley 與皮帶（俯視）,motor_pulley,,none,這個銅色的小輪子髒了可以清嗎？,none,
+1608_motor_pulley_side.jpg,馬達 pulley 與皮帶（側面）,motor_pulley,,none,皮帶一直從輪子上滑掉,none,
+1610_box_outside.jpg,THORENS 原廠紙箱外觀,packaging,,doc_005,搬家的時候要怎麼裝箱？,doc_005,上緣有腳趾入鏡
+1611_box_foam.jpg,紙箱內的保麗龍內襯,packaging,,doc_005,這些保麗龍要留著嗎？,doc_005,
+1614_dustcover_hinge.jpg,防塵蓋鉸鏈,dustcover_hinge,,doc_003,防塵蓋要怎麼裝上去？,doc_003,
+1612_dustcover_hinge_label.jpg,防塵蓋鉸鏈與機身標籤（TD 235 / EV、12 V DC）,dustcover_hinge,,doc_003,防塵蓋拆下來之後要怎麼裝回去？,doc_003,序號已模糊；可測 EV 版提醒
