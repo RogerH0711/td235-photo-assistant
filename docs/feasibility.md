@@ -266,4 +266,4 @@ python tools/vision_test.py --backend groq --prompt v2
 - 依 Roger 要求，**36 句症狀由 Claude 擬稿**（`testset/photos.csv`、`testset/photos_val.csv` 的 `symptom` 欄），待 Roger 確認；報告與註三要標明
 - 撰寫原則：用一般使用者的口語，**避開說明書的英文關鍵字**（例如寫「後面這個圓柱」而不是 counterweight），以免檢索命中率虛高
 - 新增 `symptom_doc_id`：這句話「應該檢索到哪一章」，和照片本身的 `doc_id` 不一定相同。例如 1593 拍的是唱臂支點（doc_006），但問的是生鏽，說明書沒寫，所以是 `none`
-- 36 句中 `none`（說明書沒寫）共 10 句，用來測「說明書沒寫就說沒寫」
+- 36 句中 `none`（說明書沒寫）共 8 句，用來測「說明書沒寫就說沒寫」
