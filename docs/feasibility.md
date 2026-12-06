@@ -267,3 +267,26 @@ python tools/vision_test.py --backend groq --prompt v2
 - 撰寫原則：用一般使用者的口語，**避開說明書的英文關鍵字**（例如寫「後面這個圓柱」而不是 counterweight），以免檢索命中率虛高
 - 新增 `symptom_doc_id`：這句話「應該檢索到哪一章」，和照片本身的 `doc_id` 不一定相同。例如 1593 拍的是唱臂支點（doc_006），但問的是生鏽，說明書沒寫，所以是 `none`
 - 36 句中 `none`（說明書沒寫）共 8 句，用來測「說明書沒寫就說沒寫」
+- 2026-12-07 Roger 確認 36 句症狀
+
+## 步驟 3：檢索測試＋中英文比較
+
+### 做法
+
+- 腳本：`tools/retrieval_test.py`。向量庫、embedding 模型、前綴模板、門檻 0.62 都和第七週 RAG02 相同，只換查詢句
+- 三種查詢寫法：
+  - **A 只有中文症狀**：「後面這個圓柱要轉到哪裡？」
+  - **B 零件名稱＋中文症狀**：零件名稱用步驟 2b prompt v2 的看圖結果（實際系統拿得到的資訊，看圖認錯也照用）
+  - **C 改寫成英文**：用 Groq `gpt-oss-120b` 把 B 改寫成英文檢索句；prompt 要求忠實翻譯、不加使用者沒說的內容。改寫結果快取在 `results/step3_rewrites.json`
+- 計分：說明書有寫的 28 題算 top-1／top-3 命中；說明書沒寫的 8 題看最高相似度和有沒有被門檻擋下
+- 已用假向量庫＋假模型＋假 LLM 驗證流程與快取；**還沒有用真的 EmbeddingGemma 跑**（雲端環境連不到 Hugging Face 和 Google Drive）
+
+### 執行（Roger 在 ROG 上）
+
+```powershell
+pip install "sentence-transformers==6.1.0" "transformers==5.20.1" "faiss-cpu==1.15.1"
+$env:GROQ_API_KEY="你的金鑰"
+python tools/retrieval_test.py
+```
+
+第一次會下載 rag-data.zip 和 EmbeddingGemma 模型。英文改寫 36 句只用純文字，token 很少。
