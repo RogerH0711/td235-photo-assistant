@@ -20,3 +20,6 @@ __pycache__/
 
 # Windows 上的虛擬環境
 venv/
+
+# 下載的 rag-data.zip 與解壓暫存
+.cache/
