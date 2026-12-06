@@ -157,7 +157,12 @@ def main():
                     break
             if err and not raw:
                 print(f"\n⛔ {row['filename']} 呼叫失敗，停止執行：\n{err}")
-                print("已完成的結果有存下來；額度恢復後用 --skip 接著跑剩下的照片。")
+                if "API key is missing" in err:
+                    print('沒有設定金鑰：PowerShell 先執行 $env:GROQ_API_KEY="你的金鑰"（每開新視窗都要重設）。')
+                elif "per day" in err:
+                    print(f"今天的額度用完；額度回補後用 --skip {a.skip + i} 接著跑剩下的照片。")
+                else:
+                    print(f"已完成的結果有存下來；排除問題後用 --skip {a.skip + i} 接著跑剩下的照片。")
                 break
             secs = round(time.time() - t0, 1)
             parsed, valid = None, False
