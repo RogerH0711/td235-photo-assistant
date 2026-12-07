@@ -1,6 +1,6 @@
 # 步驟 9：整條流程的逐題回答（給人工判讀）
 
-欄位：零件是否正確、預期章節、參考章節、回答。人工判讀請在每題最後填「正確／部分正確／錯誤」與原因。
+欄位：零件是否正確、預期章節、參考章節、回答。人工判讀：Claude 對照說明書原文（`td235-rag/docs_txt/`）初判，Roger 確認或修改。
 
 ## 1616_dustcover_hinge_front.jpg（auto）
 - 零件：防塵蓋鉸鏈（正確）
@@ -15,7 +15,7 @@
 
 說明書未提供其他功能說明，僅指出其安裝方式 [doc_003]。
 
-- 人工判讀：
+- 人工判讀（Claude 初判，待 Roger 確認）：部分正確。認出是鉸鏈、引用 doc_003 正確；但把「插入時的約 60° 角」說成「開合角度」，也說鉸鏈放進「防塵蓋的凹槽」，原文只說 respective recess，沒說在哪裡
 
 ## 1617_dustcover_hinge_close.jpg（auto）
 - 零件：防塵蓋鉸鏈（正確）
@@ -26,7 +26,7 @@
 
 步驟：先對一下原文。將防塵蓋保持與鉸鏈平行，開角約 approximately 60°，然後向上提起即可將其移除（原文說「Being in this position the dust cover may be removed at any time」）[doc_003]。
 
-- 人工判讀：
+- 人工判讀（Claude 初判，待 Roger 確認）：正確。「向上提起」是原文沒寫的小補充
 
 ## 1618_dustcover_hinge_dusty.jpg（auto）
 - 零件：防塵蓋鉸鏈（正確）
@@ -35,7 +35,7 @@
 
 先對一下原文。結論：將每顆鉸鏈對準塵蓋上的相應凹槽，直接插入即可，參考 Fig. 3（原文："Insert each hinge into the respective recess (Fig. 3)."）[doc_003]
 
-- 人工判讀：
+- 人工判讀（Claude 初判，待 Roger 確認）：正確（小瑕疵）。同樣自行補了「塵蓋上的」凹槽
 
 ## 1619_motor_pulley_a.jpg（auto）
 - 零件：馬達 pulley（皮帶輪）（正確）
@@ -47,7 +47,7 @@
 - 速度是以左側旋鈕切換 33 1/3 rpm 或 45 rpm（見 [doc_009]）且驅動方式為 electronic‑controlled DC motor（見 [doc_011]）。  
 - 說明書未提供檢查或調整 pulley 以解決速度變慢的步驟，若有異常，建議詢問 Thorens 代理商或維修師傅。
 
-- 人工判讀：
+- 人工判讀（Claude 初判，待 Roger 確認）：正確。說明書沒寫，有明說並建議洽代理商
 
 ## 1620_motor_pulley_b.jpg（auto）
 - 零件：馬達 pulley（皮帶輪）（正確）
@@ -56,7 +56,7 @@
 
 說明書沒有提到如何將皮帶套回馬達 pulley，建議向 Thorens 代理商或授權維修師傅詢問，並遵守說明書的 WARNING 以免受潮或觸電[doc_010]
 
-- 人工判讀：
+- 人工判讀（Claude 初判，待 Roger 確認）：正確（引用錯）。說明書沒寫的判斷正確，但 WARNING 出自 doc_002，回答標成 doc_010
 
 ## 1621_stylus_underside.jpg（auto）
 - 零件：唱頭殼（headshell）與固定螺絲（錯誤）
@@ -77,7 +77,7 @@
 
 注意：操作時務必避免對 stylus 與 cantilever 產生不受控的快速動作，以免損壞（[doc_007] ATTENTION）。
 
-- 人工判讀：
+- 人工判讀（Claude 初判，待 Roger 確認）：錯誤。零件認成唱頭殼，整題被帶去「換唱頭」；而且說「綠線為左聲道接地 LG」，原文是綠色＝RG 右聲道接地（同一則回答第 5 步又寫對，前後矛盾）
 
 ## 1621_stylus_underside.jpg（confirmed）
 - 零件：唱針（stylus）（正確）
@@ -97,7 +97,7 @@
 
 說明書未提供僅拔除 stylus 而不拆卸 cartridge 的步驟。若需更詳細指示，建議諮詢 Thorens 代理商或合格維修師傅。
 
-- 人工判讀：
+- 人工判讀（Claude 初判，待 Roger 確認）：部分正確。說明書只寫約 500 小時檢查唱針；「必須先取下整個 cartridge、不能只拔綠色 stylus」「此時可更換 stylus」是模型自己的推論
 
 ## 1622_stylus_close.jpg（auto）
 - 零件：唱針（stylus）（正確）
@@ -118,7 +118,7 @@
 
 先對一下原文。差一點，聲音就不一樣了。
 
-- 人工判讀：
+- 人工判讀（Claude 初判，待 Roger 確認）：部分正確。開頭正確說明說明書沒有單獨換唱針的步驟，但接著推論「必須照換唱頭程序」，說明書沒這樣寫；後面的換唱頭步驟本身正確
 
 ## 1623_headshell_top_screws.jpg（auto）
 - 零件：唱頭殼（headshell）與固定螺絲（正確）
@@ -136,7 +136,7 @@
 
 因此，這兩顆螺絲的功能僅是 **固定或釋放唱頭於 headshell**，不涉及任何調整。若需調整針壓、抗滑或 overhang，說明書另有相應的調整步驟與螺絲（如 tracking‑force adjuster、anti‑skating knob、counter‑weight），與這兩顆 headshell 的 mounting screws 無關。
 
-- 人工判讀：
+- 人工判讀（Claude 初判，待 Roger 確認）：部分正確。是固定唱頭的 mounting screws 正確；但說「不涉及任何調整」不對：原文要先不鎖緊、在 head shell 裡移動唱頭調 overhang 之後才鎖緊
 
 ## 1624_counterweight_hinge_bg.jpg（auto）
 - 零件：唱臂尾端的配重（counterweight）（正確）
@@ -152,7 +152,7 @@
 4. 以旋轉配重 (3) 使唱臂在盤面上自由懸浮（即不接觸亦不向上彈起）[doc_006]。  
 5. 把唱臂復位後，調整 Tracking force (1) 至 15 mN（說明書原文誤印為 1.5 mN，已校正為 15 mN）[doc_006]。
 
-- 人工判讀：
+- 人工判讀（Claude 初判，待 Roger 確認）：正確。步驟完整，且依規則 9 說明了「原文誤印為 1.5 mN，已校正為 15 mN」
 
 ## 1625_counterweight_top.jpg（auto）
 - 零件：唱臂尾端的配重（counterweight）（正確）
@@ -171,7 +171,7 @@
 
 若上述步驟完成後唱臂仍無法放下，請再次確認配重是否已正確螺絲固定，且升降桿確實在 DOWN 位置。說明書未提及其他調整方式。
 
-- 人工判讀：
+- 人工判讀（Claude 初判，待 Roger 確認）：正確。最後一句「再確認配重是否鎖好、升降桿在 DOWN」是由原文步驟延伸的檢查
 
 ## 1626_lift_lever_side.jpg（auto）
 - 零件：唱臂升降桿（lift lever）（正確）
@@ -180,7 +180,7 @@
 
 先對一下原文。把升降桿向下（降至 DOWN 位置）即可使唱臂下降[doc_009]；說明書亦指出將升降桿設為 UP 時才是把唱臂升起[doc_010]。
 
-- 人工判讀：
+- 人工判讀（Claude 初判，待 Roger 確認）：正確
 
 ## 1627_lift_lever_top.jpg（auto）
 - 零件：唱臂升降桿（lift lever）（正確）
@@ -198,4 +198,4 @@
 
 補充：當唱針抵達 **lead‑out groove** 後，馬達會自動關閉，轉盤停止。 [doc_010]
 
-- 人工判讀：
+- 人工判讀（Claude 初判，待 Roger 確認）：正確。步驟與原文一致，也補充了自動停止
