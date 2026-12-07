@@ -7,6 +7,7 @@
   $env:GROQ_API_KEY="你的金鑰"
   python tools/bbox_test.py                 # 驗證組 12 張
   python tools/bbox_test.py --limit 2       # 先試 2 張
+  python tools/bbox_test.py --redraw        # 不呼叫 API，用已存的回答重畫
 
 輸出：
   results/step4_bbox.jsonl         每張的原始回答與換算後的框
@@ -34,12 +35,18 @@ PROMPT = (
 
 
 def to_pixels(bbox, w, h, sent_w, sent_h):
-    """模型應回 0–1000 的比例座標；如果數值超過 1000，視為送出那張縮圖的像素座標。"""
+    """把模型回的 0–1000 座標換成原圖像素。
+
+    2026-12-07 實測：模型的 0–1000 是以照片「長邊」為基準（x、y 同一個比例），
+    不是寬、高各自 0–1000。直式照片照寬、高分開換算，框會往左偏。
+    如果數值超過 1000，視為送出那張縮圖的像素座標。
+    """
     x1, y1, x2, y2 = [float(v) for v in bbox]
     if max(x1, y1, x2, y2) > 1000:
-        sx, sy = w / sent_w, h / sent_h
-        return [x1 * sx, y1 * sy, x2 * sx, y2 * sy], "pixels"
-    return [x1 / 1000 * w, y1 / 1000 * h, x2 / 1000 * w, y2 / 1000 * h], "relative"
+        s = w / sent_w
+        return [x1 * s, y1 * s, x2 * s, y2 * s], "pixels"
+    L = max(w, h)
+    return [x1 / 1000 * L, y1 / 1000 * L, x2 / 1000 * L, y2 / 1000 * L], "long_side"
 
 
 def draw(img, box, label):
@@ -62,22 +69,27 @@ def main():
     ap.add_argument("--model", default="qwen/qwen3.8-27b")
     ap.add_argument("--limit", type=int)
     ap.add_argument("--sleep", type=float, default=20)
+    ap.add_argument("--redraw", action="store_true", help="不呼叫 API，用 results/step4_bbox.jsonl 的原始回答重新換算、重畫")
     a = ap.parse_args()
 
     rows = list(csv.DictReader(open(ROOT / a.csv, encoding="utf-8")))[: a.limit]
     photo_dir = ROOT / ("photos_val" if "val" in Path(a.csv).stem else "photos")
     out_dir = ROOT / "results"; box_dir = out_dir / "step4_boxes"; box_dir.mkdir(parents=True, exist_ok=True)
     records = []
+    saved = {}
+    if a.redraw:
+        saved = {json.loads(l)["filename"]: json.loads(l)["raw"] for l in open(out_dir / "step4_bbox.jsonl", encoding="utf-8")}
+        rows = [r for r in rows if r["filename"] in saved]
     with open(out_dir / "step4_bbox.jsonl", "w", encoding="utf-8") as out:
         for i, row in enumerate(rows):
-            if i and a.sleep:
+            if i and a.sleep and not a.redraw:
                 time.sleep(a.sleep)
             part = PARTS[row["part_id"]]
             path = photo_dir / row["filename"]
             img = Image.open(path).convert("RGB")
             small = img.copy(); small.thumbnail((MAX_SIDE, MAX_SIDE))
             raw = err = None
-            for attempt in range(3):
+            for attempt in range(0 if a.redraw else 3):
                 try:
                     raw = call_groq(image_b64(path), a.model, PROMPT.format(part=part)); err = None; break
                 except Exception as e:
@@ -87,6 +99,8 @@ def main():
                     if "429" in err and "per day" not in err:
                         print("   限流，等 60 秒後重試"); time.sleep(60); continue
                     break
+            if a.redraw:
+                raw = saved[row["filename"]]
             if err:
                 print(f"⛔ {row['filename']} 呼叫失敗：{err}"); break
             rec = {"filename": row["filename"], "part_id": row["part_id"], "raw": raw, "box": None, "coord": None}
